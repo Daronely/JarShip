@@ -100,8 +100,6 @@ with `auto_init`, and an existing-but-empty one gets one bootstrap commit
 through the Contents API (`.jarship-init`), which the very tree that follows
 deletes again.
 
-Commits created through the API are signed by GitHub and show **Verified**.
-
 Limits it respects for you: one blob ≤ 100 MB, retries with `Retry-After` on
 rate limits (up to three attempts, capped at 30 s each).
 
