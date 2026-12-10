@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarship"
+version = "1.0.0"
+description = "Ship a local project to GitHub in one command - pure REST API, no git required, refuses secrets."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Amirali Ghoddousi" }]
+keywords = ["github", "api", "cli", "deployment", "automation", "agent-tools"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.scripts]
+jarship = "jarship:main_cli"
+
+[tool.setuptools]
+py-modules = ["jarship"]
