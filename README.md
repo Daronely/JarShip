@@ -1,55 +1,32 @@
-<div align="center">
+<h1 align="center">JarShip</h1>
 
-# 🫙 JarShip
+<p align="center">Publish a folder through the GitHub REST API with Python 3.9+.<br />Preview the file list locally before granting write access.</p>
 
-**One folder → one GitHub repository. One command. No git required.**
+<p align="center"><a href="jarship.py">Source</a> &nbsp; · &nbsp; <a href="#options">Options</a> &nbsp; · &nbsp; <a href="#exit-codes">Exit codes</a> &nbsp; · &nbsp; <a href="tests/test_jarship.py">Tests</a></p>
 
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-0b0b0f.svg)](jarship.py)
-[![License: MIT](https://img.shields.io/badge/license-MIT-0b0b0f.svg)](LICENSE)
-[![No dependencies](https://img.shields.io/badge/dependencies-0-4ade80.svg)](pyproject.toml)
-[![tests](https://img.shields.io/badge/tests-unittest_26-0b0b0f.svg)](tests/test_jarship.py)
+<p align="center"><a href="docs/images/dry-run.png"><img src="docs/images/dry-run.png" width="100%" alt="A local JarShip dry run listing the files from a JarLens checkout" /></a></p>
 
-</div>
+<p align="center"><sub>A dry run lists included files, their sizes and the target branch. It makes no network changes.</sub></p>
 
----
+## Preview a folder
 
-## Why
-
-`git push` needs a git binary, an SSH key or a credential helper, and a local
-clone. Sometimes you have none of those — a CI sandbox, a container, a coding
-agent, a phone. What you almost always have is a folder and a token.
-
-JarShip ships the folder with **the REST API alone**:
-
-```
-scan the folder (respecting .gitignore)
-  → refuse if anything looks like a token or a private key
-  → create the repository if it does not exist
-  → upload every file as a blob, build the tree, create the commit
-  → move the branch (fast-forward only, never a force push)
-  → set description, homepage and topics
+```sh
+git clone https://github.com/Daronely/JarShip.git
+cd JarShip
+python3 jarship.py --repo my-project --dir ../my-project --dry-run
 ```
 
-Zero dependencies. Python 3.9+, standard library only. Works with any
-classic or fine-grained token that has `contents: write`.
+Replace `../my-project` with the folder to publish. Check the list for unwanted files and confirm the target owner and branch. You can run the preview without a token.
 
-## Quick start
+## Publish the reviewed files
 
-```bash
-# one file, no install:
-curl -fsSL https://raw.githubusercontent.com/Daronely/JarShip/main/jarship.py -o jarship.py
+Use a credential manager to supply `GITHUB_TOKEN` to the process. Give it only the permissions needed for the target repository. Creating a repository or changing its metadata may require additional permissions.
 
-export GITHUB_TOKEN=ghp_...          # needs 'contents: write'
-
-python3 jarship.py --repo my-new-project --dir ./my-project --dry-run
-python3 jarship.py --repo my-new-project --dir ./my-project \
-    --message "First release" \
-    --desc "What the project does, in one line" \
-    --topics "python, cli, automation"
+```sh
+python3 jarship.py --repo my-project --dir ../my-project --private --message "First release"
 ```
 
-That's the whole interface. Run the dry-run first — it lists every file that
-would be shipped and needs no token at all.
+`--private` selects private visibility **when creating** a repository. An existing repository keeps its visibility. A successful repeat run with identical content exits without creating a duplicate commit.
 
 ## What you get
 
